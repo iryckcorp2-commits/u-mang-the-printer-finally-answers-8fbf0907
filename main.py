@@ -67,6 +67,29 @@ def line_is_acceptable(line):
     return problems
 
 
+def gate_description():
+    """Return a human-readable description of the entry gate.
+
+    The gate is a plain character count on the line: it must hold
+    between GATE_MIN and GATE_MAX characters and must not be only
+    whitespace. The description names both bounds so a reader can
+    see at a glance why a line passes or fails.
+    """
+    return (
+        "entry line must be %d-%d characters, not only whitespace"
+        % (GATE_MIN, GATE_MAX)
+    )
+
+
+def describe_entry(line):
+    """Return a one-line summary of the entry for logging.
+
+    The summary names the character count and the gate, which is
+    the information that matters when checking the output.
+    """
+    return "entry: %d chars (%s)" % (line_length(line), gate_description())
+
+
 def check_line_or_exit(line):
     """Validate the line and stop with a clear error if it fails.
 
@@ -132,6 +155,7 @@ def report_written(path, line):
 def main():
     """Validate the line, then write it to entry.txt."""
     check_line_or_exit(LINE)
+    print(describe_entry(LINE))
     out_dir = resolve_output_dir()
     path = build_output_path(out_dir)
     write_line(path, LINE)
