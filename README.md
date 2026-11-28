@@ -30,6 +30,25 @@ the output directory if needed, writes the line exactly as-is with
 no trailing newline added, reads the file back to confirm it
 matches, and prints a short confirmation.
 
+## Design notes
+
+The program is split into small helpers so each step is easy to
+follow and to check on its own:
+
+- `line_is_acceptable` enforces the gate and lists every problem
+  it finds, instead of stopping at the first one.
+- `resolve_output_dir` prefers `$MAKEFUN_OUTPUT_DIR` and falls
+  back to `/output`, creating the directory when needed.
+- `write_line` writes the line verbatim, with no trailing newline
+  added, so the file holds exactly the entry.
+- `verify_written` reads the file back and confirms it matches
+  the line before the program reports success.
+- `gate_description` and `describe_entry` keep the gate wording
+  in one place, so the summary and the error messages agree.
+
+Nothing outside the Python standard library is used, so the
+program runs anywhere `python3` is available.
+
 ## Verify it
 
 After running the program, confirm the output yourself:
